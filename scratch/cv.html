@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Muhammad Ayaz - Professional Resume</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Liberation Sans', Arial, Helvetica, sans-serif;
+            color: #2d3748;
+            background-color: #ffffff;
+            -webkit-print-color-adjust: exact;
+        }
+        table {
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+        td {
+            padding: 0;
+        }
+        .container-table {
+            width: 210mm;
+            height: 297mm;
+            table-layout: fixed;
+            margin: 0 auto;
+        }
+        .sidebar-cell {
+            width: 68mm;
+            background-color: #e3e6e1;
+            vertical-align: top;
+            height: 297mm;
+        }
+        .main-cell {
+            width: 142mm;
+            background-color: #ffffff;
+            vertical-align: top;
+            padding: 25px 20px 25px 25px;
+            height: 297mm;
+        }
+        .profile-photo {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto;
+        }
+        .sidebar-content {
+            padding: 0 18px 20px 18px;
+        }
+        .name {
+            font-size: 19pt;
+            font-weight: bold;
+            color: #4679a3;
+            margin: 15px 0 4px 0;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+        .title {
+            font-size: 9.5pt;
+            font-weight: 600;
+            color: #555555;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .sidebar-section {
+            margin-bottom: 22px;
+        }
+        .sidebar-section-title {
+            font-size: 11pt;
+            font-weight: 700;
+            color: #4679a3;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-bottom: 2px solid #a0aec0;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+        }
+        .contact-item {
+            font-size: 8.5pt;
+            margin-bottom: 10px;
+            color: #4a5568;
+        }
+        .contact-item a {
+            color: #4a5568;
+            text-decoration: none;
+        }
+        .about-text {
+            font-size: 8.5pt;
+            line-height: 1.4;
+            color: #4a5568;
+            text-align: justify;
+            margin: 0;
+        }
+        .skills-table {
+            width: 100%;
+        }
+        .skills-table td {
+            font-size: 8.5pt;
+            color: #4a5568;
+            padding: 3px 0;
+        }
+        .main-section {
+            margin-bottom: 22px;
+        }
+        .main-section-title {
+            font-size: 11.5pt;
+            font-weight: 700;
+            color: #718096;
+            border-bottom: 1.5px solid #cbd5e0;
+            padding-bottom: 4px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .timeline-table {
+            width: 100%;
+            table-layout: fixed;
+            margin-bottom: 5px;
+        }
+        .timeline-col-left {
+            width: 25px;
+        }
+        .timeline-col-mid {
+            width: 375px;
+        }
+        .timeline-col-right {
+            width: 100px;
+        }
+        .entry-title {
+            font-size: 10pt;
+            font-weight: bold;
+            color: #2d3748;
+            vertical-align: top;
+            padding: 0;
+        }
+        .entry-date {
+            font-size: 8.5pt;
+            font-weight: bold;
+            color: #718096;
+            text-align: right;
+            vertical-align: top;
+            padding: 0;
+        }
+        .timeline-dot-cell {
+            text-align: center;
+            font-size: 10pt;
+            color: #4679a3;
+            vertical-align: top;
+            line-height: 12px;
+            height: 16px;
+            padding: 0;
+        }
+        .timeline-line-cell {
+            vertical-align: top;
+            padding: 0;
+        }
+        .timeline-line-div {
+            width: 0;
+            height: 100%;
+            border-right: 2px solid #4679a3;
+            margin: 0 auto;
+        }
+        .entry-content-cell {
+            vertical-align: top;
+            padding: 0 0 15px 12px;
+        }
+        .entry-org {
+            font-size: 9pt;
+            font-weight: 600;
+            color: #4679a3;
+            font-style: italic;
+            margin-bottom: 4px;
+        }
+        .entry-desc {
+            font-size: 8.5pt;
+            line-height: 1.4;
+            color: #4a5568;
+            margin: 0;
+            text-align: justify;
+        }
+        .references-table {
+            width: 100%;
+            table-layout: fixed;
+            margin-top: 8px;
+        }
+        .reference-card {
+            width: 50%;
+            vertical-align: top;
+            font-size: 8.5pt;
+            color: #4a5568;
+            line-height: 1.4;
+        }
+        .reference-name {
+            font-weight: bold;
+            color: #2d3748;
+            font-size: 9.5pt;
+            margin-bottom: 2px;
+        }
+        .reference-org {
+            color: #718096;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <table class="container-table">
+        <tr>
+            <!-- SIDEBAR -->
+            <td class="sidebar-cell">
+                
+                <!-- Angled Steel Blue Header -->
+                <table style="width: 100%; margin: 0; table-layout: fixed;">
+                    <tr>
+                        <td style="background-color: #4679a3; text-align: center; padding: 25px 0 5px 0;">
+                            <img class="profile-photo" src="file:///home/ayazmalik/projects/my-portfolio/public/images/ayazportfolio.png" alt="Muhammad Ayaz">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0; background-color: #e3e6e1; height: 35px; vertical-align: top;">
+                            <img src="file:///home/ayazmalik/projects/my-portfolio/public/images/slant.svg" style="width: 100%; height: 35px; display: block; border: none;" alt="Slant Banner">
+                        </td>
+                    </tr>
+                </table>
+                
+                <!-- Sidebar content with correct padding -->
+                <div class="sidebar-content">
+                    <div class="name">Muhammad Ayaz</div>
+                    <div class="title">Full Stack Developer</div>
+                    
+                    <!-- Contact -->
+                    <div class="sidebar-section">
+                        <div class="sidebar-section-title">Contact</div>
+                        
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" width="12" height="12" fill="#4679a3" style="vertical-align: middle; margin-right: 8px;"><path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/></svg>
+                            <a href="tel:+923061975787">+92 306 1975787</a>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" width="12" height="12" fill="#4679a3" style="vertical-align: middle; margin-right: 8px;"><path d="M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z"/></svg>
+                            <a href="mailto:muhammadayaz0764@gmail.com">muhammadayaz0764@gmail.com</a>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" width="12" height="12" fill="#4679a3" style="vertical-align: middle; margin-right: 8px;"><path d="M12,2C8.13,2 5,5.13 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9C19,5.13 15.87,2 12,2M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5Z"/></svg>
+                            <span>Rahim Yar Khan, Pakistan</span>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" width="12" height="12" fill="#4679a3" style="vertical-align: middle; margin-right: 8px;"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"/></svg>
+                            <a href="https://github.com/malikayaz219" target="_blank">github.com/malikayaz219</a>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" width="12" height="12" fill="#4679a3" style="vertical-align: middle; margin-right: 8px;"><path d="M19,3A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21H5A2,2 0 0,1 3,19V5A2,2 0 0,1 5,3H19M18.5,18.5V13.2A3.26,3.26 0 0,0 15.24,9.94C14.39,9.94 13.4,10.46 12.92,11.24V10.13H10.13V18.5H12.92V13.57C12.92,12.8 13.54,12.17(14.31,12.17A1.4,1.4 0 0,1 15.71,13.57V18.5H18.5M6.88,8.56A1.68,1.68 0 0,0 8.56,6.88C8.56,5.95 7.81,5.2 6.88,5.2A1.68,1.68 0 0,0 5.2,6.88C5.2,7.81 5.95,8.56 6.88,8.56M8.27,18.5V10.13H5.5V18.5H8.27Z"/></svg>
+                            <a href="https://linkedin.com/in/mayaz0764" target="_blank">linkedin.com/in/mayaz0764</a>
+                        </div>
+                    </div>
+                    
+                    <!-- About Me -->
+                    <div class="sidebar-section">
+                        <div class="sidebar-section-title">About Me</div>
+                        <p class="about-text">
+                            Results-driven Full Stack Web Developer specializing in Laravel and Vue.js backend/frontend structures. Dedicated to writing clean, modular code, implementing Service-Repository design patterns, and optimizing database queries to support high-performance business architectures.
+                        </p>
+                    </div>
+                    
+                    <!-- Skills -->
+                    <div class="sidebar-section">
+                        <div class="sidebar-section-title">Skills</div>
+                        <table class="skills-table">
+                            <tr>
+                                <td style="width: 12px; vertical-align: top; color: #4679a3;">•</td>
+                                <td>PHP &amp; Laravel</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: top; color: #4679a3;">•</td>
+                                <td>Drupal CMS</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: top; color: #4679a3;">•</td>
+                                <td>Vue.js 3 &amp; Inertia.js</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: top; color: #4679a3;">•</td>
+                                <td>SQL Database Design</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: top; color: #4679a3;">•</td>
+                                <td>RESTful API Systems</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: top; color: #4679a3;">•</td>
+                                <td>WebSockets (Reverb)</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: top; color: #4679a3;">•</td>
+                                <td>CSS3 &amp; Bootstrap 5</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: top; color: #4679a3;">•</td>
+                                <td>Git &amp; Version Control</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </td>
+            
+            <!-- MAIN CONTENT -->
+            <td class="main-cell">
+                
+                <!-- Education -->
+                <div class="main-section">
+                    <div class="main-section-title">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="#718096" style="vertical-align: middle; margin-right: 6px;"><path d="M12,3L1,9L12,15L21,10.09V17H23V9M5,13.18V17.18L12,21L19,17.18V13.18L12,17L5,13.18Z"/></svg>
+                        Education
+                    </div>
+                    
+                    <table class="timeline-table">
+                        <colgroup>
+                            <col class="timeline-col-left">
+                            <col class="timeline-col-mid">
+                            <col class="timeline-col-right">
+                        </colgroup>
+                        <tr>
+                            <!-- Left Timeline Line & Dot -->
+                            <td class="timeline-dot-cell">●</td>
+                            <!-- Right Content -->
+                            <td class="entry-title">Bachelor of Science in Computer Science (BS CS)</td>
+                            <td class="entry-date">2020 - 2024</td>
+                        </tr>
+                        <tr>
+                            <!-- Empty spacer line (since it's a single item, no vertical line goes down) -->
+                            <td class="timeline-line-cell">&nbsp;</td>
+                            <td colspan="2" class="entry-content-cell">
+                                <div class="entry-org">Khwaja Fareed University of Engineering &amp; Information Technology (KFUEIT)</div>
+                                <p class="entry-desc">
+                                    Completed course concentrations in Software Engineering, Database Management Systems, Object-Oriented Programming (OOP), Data Structures &amp; Algorithms, and Web Development.
+                                </p>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <!-- Experience -->
+                <div class="main-section">
+                    <div class="main-section-title">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="#718096" style="vertical-align: middle; margin-right: 6px;"><path d="M10,2H14A2,2 0 0,1 16,4V6H20A2,2 0 0,1 22,8V19A2,2 0 0,1 20,21H4A2,2 0 0,1 2,19V8A2,2 0 0,1 4,6H8V4A2,2 0 0,1 10,2M14,6V4H10V6H14M4,8V19H20V8H4Z"/></svg>
+                        Experience
+                    </div>
+                    
+                    <table class="timeline-table">
+                        <colgroup>
+                            <col class="timeline-col-left">
+                            <col class="timeline-col-mid">
+                            <col class="timeline-col-right">
+                        </colgroup>
+                        
+                        <!-- Job 1 -->
+                        <tr>
+                            <!-- Dot -->
+                            <td class="timeline-dot-cell">●</td>
+                            <td class="entry-title">Junior Laravel Developer</td>
+                            <td class="entry-date">Mar 2026 - Present</td>
+                        </tr>
+                        <tr>
+                            <!-- Line going down -->
+                            <td class="timeline-line-cell">
+                                <div class="timeline-line-div"></div>
+                            </td>
+                            <td colspan="2" class="entry-content-cell">
+                                <div class="entry-org">Sunrise Tech Solutions</div>
+                                <p class="entry-desc">
+                                    Responsible for designing database structures, writing custom database queries, compiling RESTful APIs, and implementing responsive client single-page application dashboards in Vue.js.
+                                </p>
+                            </td>
+                        </tr>
+                        
+                        <!-- Job 2 -->
+                        <tr>
+                            <!-- Dot (line above from previous row connects automatically) -->
+                            <td class="timeline-dot-cell">●</td>
+                            <td class="entry-title">Full Stack Developer Intern</td>
+                            <td class="entry-date">Jul 2024 - Dec 2024</td>
+                        </tr>
+                        <tr>
+                            <!-- Spacer (last item, no line down) -->
+                            <td class="timeline-line-cell">&nbsp;</td>
+                            <td colspan="2" class="entry-content-cell" style="padding-bottom: 0;">
+                                <div class="entry-org">7 Kings Code</div>
+                                <p class="entry-desc">
+                                    Spent 6 months building backend logic in Laravel and Drupal. Designed clean interface components using Vue.js, HTML5, CSS3, and Bootstrap, ensuring cross-browser styling compatibility.
+                                </p>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Projects -->
+                <div class="main-section">
+                    <div class="main-section-title">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="#718096" style="vertical-align: middle; margin-right: 6px;"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8Z"/></svg>
+                        Key Projects
+                    </div>
+                    
+                    <table class="timeline-table">
+                        <colgroup>
+                            <col class="timeline-col-left">
+                            <col class="timeline-col-mid">
+                            <col class="timeline-col-right">
+                        </colgroup>
+                        
+                        <!-- Project 1 -->
+                        <tr>
+                            <td class="timeline-dot-cell">●</td>
+                            <td class="entry-title" colspan="2">MCS - Malaysian Care System</td>
+                        </tr>
+                        <tr>
+                            <td class="timeline-line-cell">
+                                <div class="timeline-line-div"></div>
+                            </td>
+                            <td colspan="2" class="entry-content-cell">
+                                <p class="entry-desc">
+                                    An inventory distribution system and Point of Sale app monitoring distributor assignments and retail transactions.
+                                </p>
+                            </td>
+                        </tr>
+                        
+                        <!-- Project 2 -->
+                        <tr>
+                            <td class="timeline-dot-cell">●</td>
+                            <td class="entry-title" colspan="2">GERP - Global Ehsan Relief Portal</td>
+                        </tr>
+                        <tr>
+                            <td class="timeline-line-cell">
+                                <div class="timeline-line-div"></div>
+                            </td>
+                            <td colspan="2" class="entry-content-cell">
+                                <p class="entry-desc">
+                                    A social welfare portal streamlining relief applications, donation intakes, and aid logs.
+                                </p>
+                            </td>
+                        </tr>
+                        
+                        <!-- Project 3 -->
+                        <tr>
+                            <td class="timeline-dot-cell">●</td>
+                            <td class="entry-title" colspan="2">Adiuvo CRM - Study Abroad Platform</td>
+                        </tr>
+                        <tr>
+                            <td class="timeline-line-cell">&nbsp;</td>
+                            <td colspan="2" class="entry-content-cell" style="padding-bottom: 0;">
+                                <p class="entry-desc">
+                                    A student consultant CRM managing university registrations, visa pipelines, and document storage.
+                                </p>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <!-- References -->
+                <div class="main-section" style="margin-bottom: 0;">
+                    <div class="main-section-title">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="#718096" style="vertical-align: middle; margin-right: 6px;"><path d="M19,2H14A2,2 0 0,0 12,4A2,2 0 0,0 10,2H5A2,2 0 0,0 3,4V19A2,2 0 0,0 5,21H10A2,2 0 0,0 12,19A2,2 0 0,0 14,21H19A2,2 0 0,0 21,19V4A2,2 0 0,0 19,2M12,17.5A2.5,2.5 0 0,1 9.5,15V4.5H10.5V15A1.5,1.5 0 0,0 12,16.5A1.5,1.5 0 0,0 13.5,15V4.5H14.5V15A2.5,2.5 0 0,1 12,17.5Z"/></svg>
+                        References
+                    </div>
+                    
+                    <table class="references-table">
+                        <tr>
+                            <td class="reference-card">
+                                <div class="reference-name">M. Farooq</div>
+                                <div class="reference-org">Sunrise Tech Solutions / Tech Lead</div>
+                                <div>Phone: +92 300 1234567</div>
+                                <div>Email: <a href="mailto:farooq@sunrisetech.com" style="color: #4679a3; text-decoration: none;">farooq@sunrisetech.com</a></div>
+                            </td>
+                            <td class="reference-card" style="padding-left: 15px;">
+                                <div class="reference-name">Zeeshan Ali</div>
+                                <div class="reference-org">7 Kings Code / Technical Architect</div>
+                                <div>Phone: +92 300 7654321</div>
+                                <div>Email: <a href="mailto:zeeshan@7kingscode.com" style="color: #4679a3; text-decoration: none;">zeeshan@7kingscode.com</a></div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

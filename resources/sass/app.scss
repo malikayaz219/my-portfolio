@@ -1,0 +1,249 @@
+// Preline UI Design System Tokens
+:root {
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --card-border: #e2e8f0;
+    --card-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.05);
+    --heading-color: #0f172a;
+    --text-color: #334155;
+    --muted-color: #64748b;
+    --nav-bg: rgba(255, 255, 255, 0.85);
+    --border-color: #e2e8f0;
+    --input-bg: #ffffff;
+    --input-color: #0f172a;
+    --input-border: #cbd5e1;
+    --table-header-bg: #f1f5f9;
+    --footer-bg: #ffffff;
+    --accent-blue: #3b82f6;
+    --accent-violet: #8b5cf6;
+    --gradient-preline: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    --gradient-glow: rgba(59, 130, 246, 0.15);
+    --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+}
+
+[data-theme="dark"] {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --card-border: #334155;
+    --card-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+    --heading-color: #f8fafc;
+    --text-color: #cbd5e1;
+    --muted-color: #94a3b8;
+    --nav-bg: rgba(15, 23, 42, 0.85);
+    --border-color: #334155;
+    --input-bg: #1e293b;
+    --input-color: #f8fafc;
+    --input-border: #334155;
+    --table-header-bg: #1e293b;
+    --footer-bg: #0f172a;
+    --accent-blue: #60a5fa;
+    --accent-violet: #a78bfa;
+    --gradient-preline: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    --gradient-glow: rgba(96, 165, 250, 0.15);
+    --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+}
+
+// Bootstrap Theme Customizations
+$primary: #3b82f6;
+$secondary: #8b5cf6;
+$dark: #0f172a;
+$font-family-sans-serif: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+
+@import "bootstrap/scss/bootstrap";
+
+// Core Body & Typography
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6, .text-white, .navbar-brand {
+    color: var(--heading-color) !important;
+    font-family: var(--font-sans);
+    font-weight: 700;
+}
+
+.text-muted {
+    color: var(--muted-color) !important;
+}
+
+.text-gradient-preline {
+    background: var(--gradient-preline);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+// Preline UI Pill Badges
+.preline-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    border-radius: 9999px;
+    background: var(--gradient-glow);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    color: var(--accent-blue);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1;
+
+    .badge-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--accent-blue);
+        box-shadow: 0 0 10px var(--accent-blue);
+    }
+}
+
+// Preline UI Tag Badges
+.preline-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.75rem;
+    border-radius: 9999px;
+    background-color: var(--input-bg);
+    color: var(--accent-blue);
+    border: 1px solid var(--border-color);
+}
+
+// Preline UI Gradient & Outline Buttons
+.btn-preline {
+    background: var(--gradient-preline) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 0.75rem !important; // rounded-xl
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.75rem 1.75rem;
+    transition: all 0.25s ease;
+
+    &:hover, &:focus {
+        opacity: 0.9;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+    }
+}
+
+.btn-preline-outline {
+    background: transparent !important;
+    color: var(--heading-color) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 0.75rem !important; // rounded-xl
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.75rem 1.75rem;
+    transition: all 0.25s ease;
+
+    &:hover, &:focus {
+        background-color: var(--card-bg) !important;
+        border-color: var(--accent-blue) !important;
+        color: var(--accent-blue) !important;
+        transform: translateY(-2px);
+    }
+}
+
+// Preline UI Cards
+.preline-card, .glass-card {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    box-shadow: var(--card-shadow) !important;
+    border-radius: 1rem !important; // rounded-2xl
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &.hover-lift:hover {
+        transform: translateY(-4px);
+        border-color: rgba(59, 130, 246, 0.4) !important;
+        box-shadow: 0 20px 30px -10px rgba(59, 130, 246, 0.15) !important;
+    }
+}
+
+// Glass Navbar
+.glass-nav {
+    background: var(--nav-bg) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-color) !important;
+    transition: all 0.25s ease;
+}
+
+.nav-link {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--muted-color) !important;
+    transition: color 0.2s ease;
+
+    &:hover, &.active {
+        color: var(--heading-color) !important;
+    }
+}
+
+// Form Control overrides
+.form-control, .form-select {
+    background-color: var(--input-bg) !important;
+    color: var(--input-color) !important;
+    border: 1px solid var(--input-border) !important;
+    border-radius: 0.75rem !important;
+    padding: 0.75rem 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &::placeholder {
+        color: var(--muted-color) !important;
+        opacity: 0.6;
+    }
+
+    &:focus {
+        background-color: var(--input-bg) !important;
+        color: var(--input-color) !important;
+        border-color: var(--accent-blue) !important;
+        box-shadow: 0 0 0 0.2rem var(--gradient-glow) !important;
+    }
+}
+
+// Table Overrides for CMS
+.table {
+    --bs-table-bg: transparent !important;
+    --bs-table-color: var(--text-color) !important;
+    
+    thead th {
+        background-color: var(--table-header-bg) !important;
+        color: var(--heading-color) !important;
+        border-bottom: 1px solid var(--border-color) !important;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+
+    td {
+        border-bottom: 1px solid var(--border-color) !important;
+        color: var(--text-color) !important;
+    }
+}
+
+// Custom Scrollbar
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+
+    &:hover {
+        background: var(--muted-color);
+    }
+}
+
+.hover-blue {
+    transition: color 0.2s ease;
+    &:hover {
+        color: var(--accent-blue) !important;
+    }
+}
