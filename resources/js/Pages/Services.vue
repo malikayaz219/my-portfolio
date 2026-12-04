@@ -1,196 +1,93 @@
-<template>
-  <Head title="Services - M. Ayaz" />
-  
-  <AppLayout>
-    <div class="container py-5">
-      <!-- Title Section -->
-      <div class="mb-5">
-        <span class="text-primary fw-bold text-uppercase tracking-wider small">Services &amp; Capabilities</span>
-        <h1 class="display-5 fw-bold text-white mt-1">What I Offer</h1>
-      </div>
-
-      <!-- Services Grid -->
-      <div class="row g-4 mb-5">
-        <div class="col-md-6 col-lg-3" v-for="service in services" :key="service.id">
-          <div class="preline-card p-4 hover-lift h-100 d-flex flex-column">
-            <div class="fs-1 mb-3 text-primary"><i class="bi" :class="service.icon"></i></div>
-            <h4 class="fw-bold text-white mb-3">{{ service.title }}</h4>
-            <p class="text-muted small mb-0 flex-grow-1" style="line-height: 1.6;">{{ service.description }}</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Project Cost Estimator -->
-      <div class="py-5 my-4">
-        <div class="mb-5 text-center" style="max-width: 600px; margin: 0 auto;">
-          <span class="text-primary fw-bold text-uppercase tracking-wider small">Interactive Tool</span>
-          <h2 class="display-6 fw-bold text-white mt-1">Project Cost Estimator</h2>
-        </div>
-
-        <div class="preline-card p-4 p-md-5 position-relative overflow-hidden">
-          <div class="row g-5">
-            <!-- Left Side: Configurator -->
-            <div class="col-lg-7">
-              <div class="mb-4">
-                <label class="form-label text-white fw-semibold mb-2 small text-primary">1. Select Project Type</label>
-                <div class="row g-3">
-                  <div class="col-6 col-md-4" v-for="type in projectTypes" :key="type.name">
-                    <div 
-                      class="preline-card p-3 text-center cursor-pointer hover-lift h-100" 
-                      :class="selectedType.name === type.name ? 'border-primary' : ''"
-                      @click="selectedType = type"
-                    >
-                      <div class="fs-2 text-primary mb-2"><i class="bi" :class="type.icon"></i></div>
-                      <h6 class="fw-bold text-white mb-1 small">{{ type.name }}</h6>
-                      <span class="preline-tag" style="font-size: 0.7rem;">${{ type.basePrice }}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mb-4">
-                <label class="form-label text-white fw-semibold mb-2 small text-primary">2. Additional Features</label>
-                <div class="row g-3">
-                  <div class="col-md-6" v-for="feature in additionalFeatures" :key="feature.name">
-                    <div 
-                      class="preline-card p-3 d-flex align-items-center justify-content-between cursor-pointer hover-lift"
-                      :class="selectedFeatures.includes(feature) ? 'border-primary' : ''"
-                      @click="toggleFeature(feature)"
-                    >
-                      <div class="d-flex align-items-center gap-2">
-                        <i class="bi fs-5 text-primary" :class="selectedFeatures.includes(feature) ? 'bi-check-circle-fill' : 'bi-circle'"></i>
-                        <span class="text-white small fw-medium">{{ feature.name }}</span>
-                      </div>
-                      <span class="text-muted small">+${{ feature.cost }}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label class="form-label text-white fw-semibold mb-2 small text-primary">3. Approximate Timeline</label>
-                <input 
-                  type="range" 
-                  class="form-range" 
-                  min="1" 
-                  max="12" 
-                  v-model="timelineWeeks"
-                >
-                <div class="d-flex justify-content-between text-muted small mt-1">
-                  <span>Urgent (1 Wk)</span>
-                  <span class="text-white fw-bold">Target Duration: {{ timelineWeeks }} {{ timelineWeeks === 1 ? 'Week' : 'Weeks' }}</span>
-                  <span>Standard (12 Wks)</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right Side: Summary Card -->
-            <div class="col-lg-5">
-              <div class="preline-card p-4 h-100 d-flex flex-column justify-content-between" style="background-color: var(--table-header-bg);">
-                <div>
-                  <h4 class="fw-bold text-white mb-4">Estimate Summary</h4>
-                  
-                  <div class="d-flex justify-content-between mb-3 small">
-                    <span class="text-muted">Type ({{ selectedType.name }}):</span>
-                    <span class="text-white fw-bold">${{ selectedType.basePrice }}</span>
-                  </div>
-
-                  <div class="mb-3 small" v-if="selectedFeatures.length > 0">
-                    <span class="text-muted d-block mb-2">Add-ons:</span>
-                    <div class="d-flex flex-column gap-2 ps-3">
-                      <div class="d-flex justify-content-between text-muted" v-for="f in selectedFeatures" :key="f.name">
-                        <span>+ {{ f.name }}</span>
-                        <span class="text-white">${{ f.cost }}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="d-flex justify-content-between mb-4 small" v-if="timelineWeeks < 3">
-                    <span class="text-muted">Rush Surcharge:</span>
-                    <span class="text-warning fw-bold">+$150</span>
-                  </div>
-                  
-                  <hr class="border-secondary border-opacity-25 my-3">
-                </div>
-
-                <div>
-                  <div class="d-flex justify-content-between align-items-center mb-4">
-                    <span class="text-white fw-bold">Estimated Total:</span>
-                    <span class="display-6 fw-bold text-gradient-preline">${{ calculateTotal() }}</span>
-                  </div>
-                  
-                  <Link href="/contact" class="btn btn-preline w-100 py-3">
-                    Submit Proposal Inquiry
-                  </Link>
-                  <p class="text-muted small text-center mt-3 mb-0" style="font-size: 0.75rem;">
-                    *Note: Automated calculation. Final proposal specs will define actual pricing.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </AppLayout>
-</template>
-
 <script setup>
-import { ref } from 'vue';
-import { Head, Link } from '@inertiajs/vue3';
-import AppLayout from '@/Layouts/AppLayout.vue';
+import { Check, Code2, Compass, PenTool, Rocket } from 'lucide-vue-next';
+import PageHero from '@/Components/PageHero.vue';
+import Card from '@/Components/Card.vue';
+import SectionHeading from '@/Components/SectionHeading.vue';
+import ServiceIcon from '@/Components/ServiceIcon.vue';
+import TechChip from '@/Components/TechChip.vue';
+import Accordion from '@/Components/Accordion.vue';
+import CtaBand from '@/Components/CtaBand.vue';
 
-defineProps({
-  services: Array
-});
+defineProps({ services: Array, faqs: Array });
 
-const projectTypes = [
-  { name: 'Landing Page', basePrice: 250, icon: 'bi-window-fullscreen' },
-  { name: 'Custom Blog', basePrice: 400, icon: 'bi-journal-richtext' },
-  { name: 'E-Commerce App', basePrice: 800, icon: 'bi-cart-fill' },
-  { name: 'Custom CRM/SaaS', basePrice: 1200, icon: 'bi-window-sidebar' },
-  { name: 'Custom Backend API', basePrice: 600, icon: 'bi-hdd-network-fill' },
-  { name: 'Web Portal', basePrice: 700, icon: 'bi-grid-1x2-fill' }
+const stack = [
+    ['Backend', ['Laravel', 'PHP 8.3', 'MySQL', 'REST APIs']],
+    ['Frontend', ['Vue', 'React', 'Next.js', 'Inertia', 'Blade']],
+    ['Styling', ['Tailwind', 'Bootstrap']],
+    ['Admin & tools', ['Filament', 'Sanctum / Passport', 'Cashier', 'Git']],
 ];
-
-const additionalFeatures = [
-  { name: 'User Authentication', cost: 150 },
-  { name: 'Payment Gateway', cost: 200 },
-  { name: 'Real-time WebSockets', cost: 250 },
-  { name: 'REST API Connector', cost: 150 },
-  { name: 'Custom Admin CMS', cost: 300 },
-  { name: 'Interactive Charts', cost: 180 }
+const steps = [
+    { icon: Compass, title: 'Discover', text: 'Scope, timeline and cost agreed up front.' },
+    { icon: PenTool, title: 'Design', text: 'Screens and flows reviewed before coding.' },
+    { icon: Code2, title: 'Build', text: 'Regular demos while we build.' },
+    { icon: Rocket, title: 'Launch & Support', text: 'Deployment, training and ongoing care.' },
 ];
-
-const selectedType = ref(projectTypes[2]); // Default: E-Commerce
-const selectedFeatures = ref([]);
-const timelineWeeks = ref(4);
-
-const toggleFeature = (feature) => {
-  const index = selectedFeatures.value.indexOf(feature);
-  if (index > -1) {
-    selectedFeatures.value.splice(index, 1);
-  } else {
-    selectedFeatures.value.push(feature);
-  }
-};
-
-const calculateTotal = () => {
-  let total = selectedType.value.basePrice;
-  selectedFeatures.value.forEach(f => total += f.cost);
-  if (timelineWeeks.value < 3) {
-    total += 150; // Rush charge
-  }
-  return total;
-};
 </script>
 
-<style scoped>
-.cursor-pointer {
-  cursor: pointer;
-}
-.border-primary {
-  border-color: var(--accent-blue) !important;
-}
-</style>
+<template>
+    <PageHero
+        eyebrow="Services"
+        title="From a company website to a full ERP, we build it on Laravel."
+        text="Pick a service below or tell us what you need, and we will recommend the simplest approach that works."
+    />
 
+    <section class="section">
+        <div class="container-x grid gap-5 lg:grid-cols-2">
+            <Card v-for="s in services" :key="s.id" v-reveal :hover="false" class="flex flex-col">
+                <div class="flex items-center gap-4">
+                    <ServiceIcon :name="s.icon" />
+                    <h2 class="text-xl">{{ s.title }}</h2>
+                </div>
+                <p class="mt-4">
+                    {{ s.summary }} <span v-if="s.description">{{ s.description }}</span>
+                </p>
+                <ul class="mt-4 space-y-2">
+                    <li v-for="b in s.bullets" :key="b" class="flex items-start gap-2 text-[15px]">
+                        <Check class="mt-0.5 h-4 w-4 shrink-0 text-brand-dark" aria-hidden="true" />{{ b }}
+                    </li>
+                </ul>
+                <div class="mt-5 flex flex-wrap gap-2">
+                    <TechChip v-for="t in s.stack" :key="t">{{ t }}</TechChip>
+                </div>
+            </Card>
+        </div>
+    </section>
+
+    <section class="section bg-surface-alt">
+        <div class="container-x">
+            <SectionHeading eyebrow="Tech stack" title="Tools we use every day" />
+            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <Card v-for="[label, items] in stack" :key="label" :hover="false">
+                    <h3 class="text-base">{{ label }}</h3>
+                    <div class="mt-3 flex flex-wrap gap-2">
+                        <TechChip v-for="i in items" :key="i">{{ i }}</TechChip>
+                    </div>
+                </Card>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container-x">
+            <SectionHeading eyebrow="Process" title="How a project runs" center />
+            <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <li v-for="(s, i) in steps" :key="s.title" class="rounded-xl border border-line bg-white p-6">
+                    <span class="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-brand-dark text-white"
+                        ><component :is="s.icon" class="h-5 w-5" aria-hidden="true"
+                    /></span>
+                    <h3 class="mt-4 text-lg">{{ i + 1 }}. {{ s.title }}</h3>
+                    <p class="mt-2 text-[15px]">{{ s.text }}</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section v-if="faqs.length" class="section bg-surface-alt">
+        <div class="container-x max-w-3xl">
+            <SectionHeading eyebrow="FAQ" title="Common questions" center />
+            <Accordion :items="faqs" />
+        </div>
+    </section>
+
+    <CtaBand />
+</template>

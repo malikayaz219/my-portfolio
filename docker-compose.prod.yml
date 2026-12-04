@@ -1,0 +1,42 @@
+# Production-like stack for a VPS: docker compose -f docker-compose.prod.yml --env-file .env up -d --build
+# Put real values in .env (see .env.example). Terminate TLS in front (Caddy / Traefik / Cloudflare).
+services:
+  app:
+    build: { context: ., target: app }
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_HOST: db
+      PHP_OPCACHE_VALIDATE: "0"
+    volumes:
+      - storage:/var/www/html/storage
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    build: { context: ., target: web }
+    restart: unless-stopped
+    ports: ["80:80"]
+    volumes:
+      - storage:/var/www/html/storage:ro
+    depends_on: [app]
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  dbdata:
+  storage:

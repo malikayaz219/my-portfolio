@@ -1,9 +1,95 @@
 @import 'tailwindcss';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-700.css';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+@source '../views';
+@source '../js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-brand: #0284c7;
+    --color-brand-dark: #0369a1;
+    --color-brand-deep: #075985;
+    --color-sky: #0ea5e9;
+    --color-navy: #011e4d;
+    --color-ink: #444648;
+    --color-surface: #ffffff;
+    --color-surface-alt: #f5f8fb;
+    --color-line: #e5eaf0;
+
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: 'Poppins', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    --breakpoint-sm: 640px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 1024px;
+    --breakpoint-xl: 1280px;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+    body {
+        @apply bg-surface font-sans text-base leading-relaxed text-ink antialiased;
+        overflow-x: hidden;
+    }
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-heading font-bold text-navy;
+        line-height: 1.2;
+    }
+    :focus-visible {
+        outline: 3px solid var(--color-sky);
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+}
+
+@layer components {
+    .container-x {
+        @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+    }
+    .section {
+        @apply py-16 lg:py-24;
+    }
+    .field {
+        @apply block h-11 w-full rounded-lg border border-line bg-white px-3.5 text-base text-navy placeholder:text-slate-500 focus:border-brand focus:ring-2 focus:ring-sky/40 focus:outline-none;
+    }
+    .field-error {
+        @apply border-red-600;
+    }
+}
+
+/* Scroll reveal: only below-the-fold items are hidden first, and never under reduced motion. */
+.reveal-hidden {
+    opacity: 0;
+    transform: translateY(14px);
+}
+.reveal-shown {
+    opacity: 1;
+    transform: none;
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .reveal-hidden {
+        opacity: 1;
+        transform: none;
+    }
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }

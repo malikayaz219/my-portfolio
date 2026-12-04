@@ -1,125 +1,73 @@
-<template>
-  <Head :title="project.title + ' - M. Ayaz'" />
-  
-  <AppLayout>
-    <div class="container py-5">
-      <!-- Breadcrumb Navigation -->
-      <nav aria-label="breadcrumb" class="mb-4">
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item"><Link href="/portfolio" class="text-muted text-decoration-none hover-blue">Portfolio</Link></li>
-          <li class="breadcrumb-item active text-white" aria-current="page">{{ project.title }}</li>
-        </ol>
-      </nav>
-
-      <div class="row g-5">
-        <!-- Main Case Study Content -->
-        <div class="col-lg-8">
-          <div class="preline-card p-4 p-md-5 mb-4">
-            <!-- Project Hero Banner Image -->
-            <div class="rounded-2xl overflow-hidden mb-5" style="height: 320px; border: 1px solid var(--border-color); border-radius: 1rem;">
-              <img 
-                v-if="project.image_path" 
-                :src="project.image_path" 
-                :alt="project.title" 
-                class="w-100 h-100" 
-                style="object-fit: cover;"
-              />
-              <div v-else class="w-100 h-100 d-flex align-items-center justify-content-center" style="background: var(--table-header-bg);">
-                <div class="text-center">
-                  <i class="bi bi-laptop display-1 text-muted opacity-25 mb-2 d-block"></i>
-                  <h3 class="fw-bold text-white mb-0">{{ project.title }}</h3>
-                </div>
-              </div>
-            </div>
-
-            <!-- Parsed Case Study Body -->
-            <div class="case-study-content text-muted lh-lg" v-html="parsedContent"></div>
-          </div>
-        </div>
-
-        <!-- Sidebar Specifications -->
-        <div class="col-lg-4">
-          <div class="preline-card p-4 position-sticky" style="top: 100px;">
-            <h4 class="fw-bold text-white mb-4">Project Overview</h4>
-            
-            <div class="mb-4">
-              <label class="text-primary small text-uppercase tracking-wider fw-bold d-block mb-2">Technologies Used</label>
-              <div class="d-flex flex-wrap gap-2">
-                <span v-for="tag in project.tags" :key="tag" class="preline-tag">
-                  {{ tag }}
-                </span>
-              </div>
-            </div>
-
-            <div class="mb-4">
-              <label class="text-primary small text-uppercase tracking-wider fw-bold d-block mb-2">Project Links</label>
-              <div class="d-flex flex-column gap-2">
-                <a v-if="project.github_link" :href="project.github_link" target="_blank" rel="noopener" class="btn btn-preline-outline w-100 text-start d-flex justify-content-between align-items-center">
-                  <span><i class="bi bi-github me-2"></i> GitHub Repository</span>
-                  <i class="bi bi-arrow-up-right-short fs-5"></i>
-                </a>
-                <a v-if="project.demo_link && project.demo_link !== '#'" :href="project.demo_link" target="_blank" rel="noopener" class="btn btn-preline w-100 text-start d-flex justify-content-between align-items-center">
-                  <span><i class="bi bi-box-arrow-up-right me-2"></i> Live Demo</span>
-                  <i class="bi bi-arrow-up-right-short fs-5"></i>
-                </a>
-              </div>
-            </div>
-
-            <hr class="border-secondary border-opacity-25 my-4">
-
-            <div>
-              <Link href="/portfolio" class="btn btn-preline-outline w-100">
-                <i class="bi bi-arrow-left me-2"></i> Back to Portfolio
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </AppLayout>
-</template>
-
 <script setup>
-import { computed } from 'vue';
-import { Head, Link } from '@inertiajs/vue3';
-import AppLayout from '@/Layouts/AppLayout.vue';
+import { Link } from '@inertiajs/vue3';
+import { ArrowLeft, ArrowRight, Check } from 'lucide-vue-next';
+import PageHero from '@/Components/PageHero.vue';
+import Card from '@/Components/Card.vue';
+import TechChip from '@/Components/TechChip.vue';
+import Lightbox from '@/Components/Lightbox.vue';
+import CtaBand from '@/Components/CtaBand.vue';
 
-const props = defineProps({
-  project: Object
-});
-
-const parsedContent = computed(() => {
-  if (!props.project || !props.project.content) return '';
-  let txt = props.project.content;
-
-  txt = txt
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-
-  txt = txt.replace(/^### (.*$)/gim, '<h5 class="fw-bold text-white mt-4 mb-3">$1</h5>');
-  txt = txt.replace(/^## (.*$)/gim, '<h4 class="fw-bold text-white mt-4 mb-3">$1</h4>');
-  txt = txt.replace(/^# (.*$)/gim, '<h3 class="fw-bold text-white mt-4 mb-3">$1</h3>');
-
-  txt = txt.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>');
-  txt = txt.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" class="text-primary fw-bold text-decoration-none">$1</a>');
-  txt = txt.replace(/^\- (.*$)/gim, '<li class="mb-2">$1</li>');
-  txt = txt.replace(/(<li>.*<\/li>)/g, '<ul class="ps-3">$1</ul>');
-  txt = txt.replace(/\n/g, '<br>');
-
-  return txt;
-});
+defineProps({ project: Object, prev: Object, next: Object });
 </script>
 
-<style>
-.case-study-content {
-  font-size: 1.05rem;
-}
-.case-study-content h3, .case-study-content h4, .case-study-content h5 {
-  letter-spacing: -0.3px;
-}
-.case-study-content ul {
-  margin-bottom: 1.5rem;
-}
-</style>
+<template>
+    <PageHero :eyebrow="project.industry" :title="project.title" :text="project.tagline">
+        <p v-if="project.clientName" class="mt-3 font-semibold text-navy">Built for {{ project.clientName }}</p>
+        <div class="mt-5 flex flex-wrap gap-2">
+            <TechChip v-for="t in project.stack" :key="t">{{ t }}</TechChip>
+        </div>
+    </PageHero>
 
+    <section class="section">
+        <div class="container-x grid gap-5 lg:grid-cols-2">
+            <Card v-if="project.challenge" :hover="false"
+                ><h2 class="text-2xl">The challenge</h2>
+                <p class="mt-3">{{ project.challenge }}</p></Card
+            >
+            <Card v-if="project.solution" :hover="false"
+                ><h2 class="text-2xl">The solution</h2>
+                <p class="mt-3">{{ project.solution }}</p></Card
+            >
+        </div>
+    </section>
+
+    <section class="section bg-surface-alt !pt-16">
+        <div class="container-x grid gap-10 lg:grid-cols-[2fr_1fr]">
+            <div v-if="project.features.length">
+                <h2 class="text-2xl">Key features</h2>
+                <ul class="mt-5 space-y-3">
+                    <li v-for="f in project.features" :key="f" class="flex items-start gap-3">
+                        <Check class="mt-1 h-5 w-5 shrink-0 text-brand-dark" aria-hidden="true" />{{ f }}
+                    </li>
+                </ul>
+            </div>
+            <div v-if="project.modules.length">
+                <h2 class="text-2xl">Modules</h2>
+                <div class="mt-5 flex flex-wrap gap-2">
+                    <TechChip v-for="m in project.modules" :key="m">{{ m }}</TechChip>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section v-if="project.images.length" class="section">
+        <div class="container-x">
+            <h2 class="mb-2 text-2xl">Screenshots</h2>
+            <p class="mb-6 text-sm">Sample data for illustration only. Select an image to enlarge.</p>
+            <Lightbox :images="project.images" />
+        </div>
+    </section>
+
+    <section class="border-t border-line py-8">
+        <div class="container-x flex flex-wrap items-center justify-between gap-4">
+            <Link v-if="prev" :href="`/projects/${prev.slug}`" class="inline-flex items-center gap-2 font-semibold text-brand-dark hover:underline"
+                ><ArrowLeft class="h-4 w-4" aria-hidden="true" />{{ prev.title }}</Link
+            ><span v-else></span>
+            <Link v-if="next" :href="`/projects/${next.slug}`" class="inline-flex items-center gap-2 font-semibold text-brand-dark hover:underline"
+                >{{ next.title }}<ArrowRight class="h-4 w-4" aria-hidden="true"
+            /></Link>
+        </div>
+    </section>
+
+    <CtaBand title="Want something similar?" text="Tell us about your project and we will reply within 24 hours." />
+</template>

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="brainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14a3ff" />
+      <stop offset="55%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#03398c" />
+    </linearGradient>
+
+    <linearGradient id="swooshGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#012863" />
+      <stop offset="50%" stop-color="#0b6bcb" />
+      <stop offset="100%" stop-color="#14a3ff" />
+    </linearGradient>
+
+    <linearGradient id="aiTextGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#149dff" />
+      <stop offset="55%" stop-color="#0969da" />
+      <stop offset="100%" stop-color="#033d99" />
+    </linearGradient>
+
+    <linearGradient id="navyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#023278" />
+      <stop offset="100%" stop-color="#011e4d" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect width="1024" height="1024" fill="#ffffff" />
+
+  
+  <g transform="translate(502, 365)">
+    
+    <path d="M -8 -185
+             C -38 -192, -68 -178, -82 -152
+             C -112 -154, -138 -134, -144 -105
+             C -175 -96, -194 -66, -188 -34
+             C -212 -15, -216 20, -198 46
+             C -206 78, -184 112, -150 116
+             C -132 118, -116 110, -106 96" fill="none" stroke="url(#brainGrad)" stroke-width="11" stroke-linecap="round" />
+
+    
+    <g stroke="url(#brainGrad)" stroke-width="8.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="-35,-162 -35,-118 -58,-95" />
+      <circle cx="-35" cy="-166" r="7" fill="#ffffff" />
+
+      <polyline points="-80,-132 -80,-92 -104,-68" />
+      <circle cx="-80" cy="-136" r="7" fill="#ffffff" />
+
+      <polyline points="-126,-92 -106,-72 -132,-46" />
+      <circle cx="-130" cy="-96" r="7" fill="#ffffff" />
+
+      <polyline points="-164,-42 -128,-42 -152,-18" />
+      <circle cx="-168" cy="-42" r="7" fill="#ffffff" />
+
+      <polyline points="-176,14 -138,14 -160,36" />
+      <circle cx="-180" cy="14" r="7" fill="#ffffff" />
+
+      <polyline points="-156,72 -124,72 -140,88" />
+      <circle cx="-160" cy="72" r="7" fill="#ffffff" />
+    </g>
+
+    
+    <path d="M 10 -185
+             C 42 -192, 74 -176, 86 -148
+             C 116 -146, 138 -122, 136 -92
+             C 134 -68, 114 -48, 86 -46
+             L 10 -46 Z" fill="url(#brainGrad)" />
+    <g stroke="#ffffff" stroke-width="7.5" fill="none" stroke-linecap="round">
+      <polyline points="36,-162 36,-115 22,-100" />
+      <circle cx="36" cy="-165" r="6" fill="url(#brainGrad)" />
+      <polyline points="78,-132 78,-98 56,-76" />
+      <circle cx="78" cy="-135" r="6" fill="url(#brainGrad)" />
+      <polyline points="106,-92 84,-70 68,-70" />
+      <circle cx="109" cy="-95" r="6" fill="url(#brainGrad)" />
+    </g>
+
+    
+    <path d="M -22 -64 L 22 -64 L 98 112 L 46 112 L 32 76 L -32 76 L -46 112 L -98 112 Z
+             M 0 -14 L -18 36 L 18 36 Z" fill="url(#navyGrad)" fill-rule="evenodd" />
+
+    
+    <rect x="108" y="-64" width="44" height="176" rx="4" fill="url(#aiTextGrad)" />
+
+    
+    <path d="M -146 168
+             C -195 142, -132 68, 12 2
+             C 138 -56, 224 -94, 184 -128
+             C 172 -138, 152 -140, 142 -138
+             C 178 -134, 212 -114, 198 -82
+             C 182 -44, 92 6, -24 62
+             C -126 112, -168 152, -124 174 Z" fill="url(#swooshGrad)" />
+  </g>
+
+  
+  <g transform="translate(512, 646)">
+    <text x="0" y="0" text-anchor="middle" font-family="&#39;Arial Black&#39;, &#39;Montserrat&#39;, &#39;Segoe UI&#39;, sans-serif" font-weight="900" font-size="136" letter-spacing="2">
+      <tspan fill="url(#aiTextGrad)">AI</tspan><tspan dx="28" fill="url(#navyGrad)">BRAIN</tspan>
+    </text>
+    
+    <polygon points="145,-48 118,0 172,0" fill="#0ea5e9" />
+  </g>
+
+  
+  <text x="520" y="714" text-anchor="middle" font-family="&#39;Segoe UI&#39;, &#39;Arial&#39;, sans-serif" font-weight="700" font-size="45" letter-spacing="22" fill="#444648">
+    TECHNOLOGIES
+  </text>
+
+  
+  <g transform="translate(512, 768)">
+    <rect x="-374" y="-11" width="86" height="5.5" rx="2.5" fill="#0ea5e9" />
+    <text x="0" y="0" text-anchor="middle" font-family="&#39;Segoe UI&#39;, &#39;Arial&#39;, sans-serif" font-style="italic" font-weight="600" font-size="27" letter-spacing="0.4" fill="#1b569e">
+      Smarter Solutions. Brighter Future.
+    </text>
+    <rect x="288" y="-11" width="86" height="5.5" rx="2.5" fill="#0ea5e9" />
+  </g>
+</svg>

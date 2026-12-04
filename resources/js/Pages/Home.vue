@@ -1,255 +1,196 @@
-<template>
-  <Head title="Home - M. Ayaz" />
-  
-  <AppLayout>
-    <!-- Hero Section -->
-    <section class="position-relative py-5 overflow-hidden">
-      <!-- Background subtle dot pattern -->
-      <div class="hero-dot-pattern"></div>
-      
-      <div class="container py-5">
-        <div class="row align-items-center gy-5">
-          <!-- Text Details -->
-          <div class="col-lg-7 text-center text-lg-start pe-lg-5 hero-text-col">
-            <div class="section-title-wrapper mb-4">
-              <span class="bg-outline-text" style="margin-bottom: -1.5rem; opacity: 0.08;">PORTFOLIO</span>
-              <h1 class="display-3 fw-extrabold lh-tight fg-solid-text mb-1" style="font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: -2px; line-height: 0.95;">
-                MUHAMMAD AYAZ
-              </h1>
-              <div class="text-gradient fw-bold text-uppercase mt-2" style="font-size: clamp(1.1rem, 2.5vw, 1.5rem); letter-spacing: 1px; background: linear-gradient(135deg, var(--heading-color) 40%, var(--muted-color) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-                Full Stack Web Developer
-              </div>
-            </div>
-            
-            <span class="badge bg-secondary bg-opacity-10 text-muted px-3 py-2 mb-4 fw-semibold text-uppercase tracking-wider small border border-secondary border-opacity-20">
-              Available for Freelance &amp; Full-time Roles
-            </span>
-            
-            <p class="lead text-muted mb-4 pe-lg-5" style="font-size: 1.15rem; line-height: 1.8;">
-              Hi, I'm <strong style="color: var(--heading-color);">M. Ayaz</strong>. I'm a professional Full Stack Developer specializing in Laravel, Vue.js, and modern styling libraries. I design clean service-driven backends and interface responsive, premium front-ends.
-            </p>
-            <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3 mt-4">
-              <Link href="/contact" class="btn btn-gradient btn-lg px-4">
-                Let's Work Together <i class="bi bi-arrow-right-short ms-1"></i>
-              </Link>
-              <Link href="/portfolio" class="btn btn-outline-primary btn-lg px-4">
-                View My Projects <i class="bi bi-arrow-up-right ms-2"></i>
-              </Link>
-            </div>
-          </div>
-          
-          <!-- Preline Portrait Card -->
-          <div class="col-lg-5 d-flex justify-content-center">
-            <div class="preline-card p-3 position-relative" style="max-width: 380px;">
-              <div class="rounded-2xl overflow-hidden mb-3" style="height: 380px; border-radius: 1rem;">
-                <img 
-                  src="/images/ayazportfolio.png" 
-                  alt="Muhammad Ayaz" 
-                  class="w-100 h-100" 
-                  style="object-fit: cover;"
-                />
-              </div>
-              <div class="d-flex align-items-center justify-content-between px-2 py-1">
-                <div>
-                  <h6 class="fw-bold text-white mb-0">M. Ayaz</h6>
-                  <small class="text-muted">Full Stack Web Developer</small>
-                </div>
-                <span class="preline-tag">Laravel / Vue</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Core Skills / Tech Stack Section -->
-    <section class="py-5 my-4 position-relative">
-      <div class="container">
-        <div class="text-center mb-5" style="max-width: 600px; margin: 0 auto;">
-          <span class="text-primary fw-bold text-uppercase tracking-wider small">Technical Superpowers</span>
-          <h2 class="display-6 fw-bold text-white mt-1">Built with Modern Tools</h2>
-          <p class="text-muted">Specializing in end-to-end web engineering, clean architectural patterns, and performance tuning.</p>
-        </div>
-        
-        <div class="row g-4 justify-content-center">
-          <div class="col-6 col-md-4 col-lg-2" v-for="skill in skills" :key="skill.name">
-            <div class="preline-card p-4 text-center hover-lift h-100 d-flex flex-column align-items-center justify-content-center">
-              <div class="fs-1 mb-2 text-primary"><i :class="skill.icon"></i></div>
-              <h6 class="fw-bold mb-1 text-white small">{{ skill.name }}</h6>
-              <span class="preline-tag" style="font-size: 0.7rem;">{{ skill.level }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Projects Section -->
-    <section class="py-5 my-4 position-relative">
-      <div class="container">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
-          <div>
-            <span class="text-primary fw-bold text-uppercase tracking-wider small">Selected Works</span>
-            <h2 class="display-6 fw-bold text-white mt-1">Featured Projects</h2>
-          </div>
-          <div>
-            <Link href="/portfolio" class="btn btn-preline-outline">
-              View All Projects <i class="bi bi-arrow-right ms-1"></i>
-            </Link>
-          </div>
-        </div>
-
-        <div class="row g-4">
-          <div class="col-lg-6" v-for="project in featuredProjects" :key="project.id">
-            <div class="preline-card h-100 hover-lift overflow-hidden d-flex flex-column">
-              <!-- Project Banner Image -->
-              <div class="position-relative overflow-hidden" style="height: 200px; border-bottom: 1px solid var(--border-color);">
-                <img 
-                  v-if="project.image_path" 
-                  :src="project.image_path" 
-                  :alt="project.title" 
-                  class="w-100 h-100" 
-                  style="object-fit: cover; filter: grayscale(100%) contrast(1.15);"
-                />
-                <div v-else class="w-100 h-100 bg-dark d-flex align-items-center justify-content-center" style="background: var(--table-header-bg) !important;">
-                  <i class="bi bi-laptop display-3 text-secondary text-opacity-20" style="color: var(--heading-color) !important; opacity: 0.15;"></i>
-                </div>
-                <span v-if="project.is_featured" class="position-absolute badge bg-dark text-white border border-secondary border-opacity-35" style="background-color: var(--heading-color) !important; color: var(--bg-color) !important; right: 1rem; top: 1rem; z-index: 2;">Featured</span>
-              </div>
-
-              <!-- Card Top Body -->
-              <div class="p-4 flex-grow-1">
-                <h4 class="fw-bold text-white mb-2">{{ project.title }}</h4>
-                <p class="text-muted small mb-4">{{ project.description }}</p>
-                <div class="d-flex flex-wrap gap-2 mb-3">
-                  <span v-for="tag in project.tags" :key="tag" class="badge bg-secondary bg-opacity-10 text-muted px-2 py-1 small border border-secondary border-opacity-20">
-                    {{ tag }}
-                  </span>
-                </div>
-              </div>
-              
-              <!-- Card Actions -->
-              <div class="p-4 border-top border-secondary border-opacity-10 d-flex justify-content-between align-items-center mt-auto" style="background-color: var(--table-header-bg);">
-                <Link :href="`/portfolio/${project.slug}`" class="fw-bold text-decoration-none text-uppercase small d-flex align-items-center gap-1" style="color: var(--heading-color) !important; letter-spacing: 0.5px;">
-                  View Case Study <i class="bi bi-arrow-right ms-1"></i>
-                </Link>
-                <div class="d-flex gap-2">
-                  <a v-if="project.github_link" :href="project.github_link" target="_blank" class="btn btn-sm btn-outline-secondary rounded-circle" style="width: 32px; height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center;" title="View Github Repository">
-                    <i class="bi bi-github"></i>
-                  </a>
-                  <a v-if="project.demo_link && project.demo_link !== '#'" :href="project.demo_link" target="_blank" class="btn btn-sm btn-outline-secondary rounded-circle" style="width: 32px; height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center;" title="Live Preview">
-                    <i class="bi bi-box-arrow-up-right"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Call-to-action Section -->
-    <section class="py-5 position-relative">
-      <div class="container">
-        <div class="glass-card p-5 text-center position-relative overflow-hidden">
-          <div class="section-title-wrapper text-center d-flex flex-column align-items-center mb-4">
-            <span class="bg-outline-text">COLLABORATE</span>
-            <h2 class="fg-solid-text">Let's Design Something Amazing</h2>
-          </div>
-          <p class="lead text-muted mx-auto mb-4" style="max-width: 600px;">
-            Are you looking for a dedicated full-stack developer who values code quality, performance, and modern design? Let's discuss your next project.
-          </p>
-          <Link href="/contact" class="btn btn-gradient btn-lg px-5">
-            Get Started Now
-          </Link>
-        </div>
-      </div>
-    </section>
-  </AppLayout>
-</template>
-
 <script setup>
-import { Head, Link } from '@inertiajs/vue3';
-import AppLayout from '@/Layouts/AppLayout.vue';
+import { Link } from '@inertiajs/vue3';
+import { ArrowRight, Code2, Compass, Handshake, MessagesSquare, PenTool, Rocket, ShieldCheck, Sparkles } from 'lucide-vue-next';
+import Button from '@/Components/Button.vue';
+import Card from '@/Components/Card.vue';
+import SectionHeading from '@/Components/SectionHeading.vue';
+import CtaBand from '@/Components/CtaBand.vue';
+import ServiceIcon from '@/Components/ServiceIcon.vue';
+import ProjectCard from '@/Components/ProjectCard.vue';
 
-defineProps({
-  featuredProjects: Array
-});
+defineProps({ services: Array, projects: Array, testimonials: Array });
 
-const skills = [
-  { name: 'PHP / Laravel', level: 'Expert', icon: 'bi-filetype-php', iconColor: 'text-primary' },
-  { name: 'Vue.js / Inertia', level: 'Advanced', icon: 'bi-hexagon-fill', iconColor: 'text-success' },
-  { name: 'SQL Databases', level: 'Advanced', icon: 'bi-database-fill', iconColor: 'text-info' },
-  { name: 'Bootstrap 5', level: 'Expert', icon: 'bi-bootstrap-fill', iconColor: 'text-secondary' },
-  { name: 'HTML5 & CSS3', level: 'Expert', icon: 'bi-filetype-html', iconColor: 'text-warning' },
-  { name: 'Git / CI-CD', level: 'Advanced', icon: 'bi-git', iconColor: 'text-danger' }
+const tech = ['Laravel', 'Vue', 'React', 'Next.js', 'Inertia', 'Tailwind', 'Bootstrap', 'MySQL'];
+const steps = [
+    { icon: Compass, title: 'Discover', text: 'We learn how your business works and agree on scope, timeline and cost.' },
+    { icon: PenTool, title: 'Design', text: 'Clear screens and flows you can review before any code is written.' },
+    { icon: Code2, title: 'Build', text: 'Clean Laravel code, shared in regular demos so there are no surprises.' },
+    { icon: Rocket, title: 'Launch & Support', text: 'We deploy, train your team and stay available after launch.' },
+];
+const why = [
+    { icon: ShieldCheck, title: 'Laravel specialists', text: 'Laravel is all we do, so you get depth instead of guesswork.' },
+    { icon: Sparkles, title: 'Clean, maintainable code', text: 'Readable, tested and documented so any developer can continue it.' },
+    { icon: MessagesSquare, title: 'Direct communication with the founder', text: 'You talk to the person building your product, with no middlemen.' },
 ];
 </script>
 
-<style scoped>
-.hero-dot-pattern {
-  background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
-  background-size: 24px 24px;
-  opacity: 0.5;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
-  z-index: 0;
-}
+<template>
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-surface-alt to-white">
+        <div class="container-x grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
+            <div>
+                <p class="mb-4 inline-flex rounded-full border border-line bg-white px-3 py-1 text-sm font-semibold text-brand-dark">
+                    Smarter Solutions. Brighter Future.
+                </p>
+                <h1 class="text-4xl leading-tight sm:text-5xl lg:text-[56px]">Laravel web apps that run your business.</h1>
+                <p class="mt-6 max-w-xl text-lg">
+                    AI Brain Technologies builds fast, secure web applications, CRMs and portals with Laravel and modern frontends like Vue, React and Next.js.
+                </p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <Button href="/contact">Start a Project</Button>
+                    <Button href="/projects" variant="secondary">See Our Work</Button>
+                </div>
+            </div>
 
-.hero-text-col {
-  position: relative;
-  z-index: 1;
-}
+            <!-- Illustration: code + dashboard card (pure CSS) -->
+            <div class="relative mx-auto w-full max-w-lg" aria-hidden="true">
+                <div class="rounded-2xl border border-line bg-white p-5 shadow-sm">
+                    <div class="flex items-center gap-1.5">
+                        <span class="h-3 w-3 rounded-full bg-red-300"></span><span class="h-3 w-3 rounded-full bg-amber-300"></span
+                        ><span class="h-3 w-3 rounded-full bg-emerald-300"></span><span class="ml-3 h-3 w-32 rounded bg-surface-alt"></span>
+                    </div>
+                    <div class="mt-5 grid grid-cols-3 gap-3">
+                        <div v-for="(n, i) in ['128', '342', '96%']" :key="n" class="rounded-lg border border-line p-3">
+                            <div class="h-2 w-10 rounded bg-surface-alt"></div>
+                            <div class="mt-2 font-heading text-xl font-bold text-navy">{{ n }}</div>
+                            <div class="mt-1 h-1.5 rounded bg-sky/30">
+                                <div class="h-full rounded bg-brand" :style="{ width: [70, 55, 90][i] + '%' }"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex h-28 items-end gap-2 rounded-lg bg-surface-alt p-3">
+                        <div
+                            v-for="h in [40, 62, 48, 80, 58, 92, 70, 100]"
+                            :key="h"
+                            class="flex-1 rounded-t bg-brand"
+                            :style="{ height: h + '%', opacity: 0.45 + h / 200 }"
+                        ></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-@media (min-width: 992px) {
-  .hero-text-col {
-    border-right: 1px solid var(--border-color);
-  }
-}
+    <!-- Tech strip -->
+    <section class="border-y border-line bg-white py-6" aria-label="Technologies we use">
+        <div class="container-x flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[15px] font-semibold text-navy">
+            <span v-for="t in tech" :key="t" class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-sky"></span>{{ t }}</span>
+        </div>
+    </section>
 
-.outer-dashed-circle {
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  border: 1px dashed var(--border-color);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 1;
-  animation: rotate-slow 25s linear infinite;
-}
+    <!-- Services preview -->
+    <section class="section">
+        <div class="container-x">
+            <SectionHeading
+                eyebrow="What we do"
+                title="Everything your business needs on the web"
+                text="From a company website to a full ERP, we build it on Laravel."
+            />
+            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <Card v-for="(s, i) in services.slice(0, 6)" :key="s.id" v-reveal="{ delay: (i % 3) * 80 }">
+                    <ServiceIcon :name="s.icon" />
+                    <h3 class="mt-4 text-lg">{{ s.title }}</h3>
+                    <p class="mt-2 text-[15px]">{{ s.summary }}</p>
+                </Card>
+            </div>
+            <Link href="/services" class="mt-8 inline-flex items-center gap-1 font-semibold text-brand-dark hover:underline"
+                >All services <ArrowRight class="h-4 w-4" aria-hidden="true"
+            /></Link>
+        </div>
+    </section>
 
-@keyframes rotate-slow {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
+    <!-- Featured projects -->
+    <section class="section bg-surface-alt">
+        <div class="container-x">
+            <SectionHeading
+                eyebrow="Our work"
+                title="Real systems for real businesses"
+                text="A selection of applications we have built. Screenshots use sample data."
+            />
+            <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+                <div v-for="(p, i) in projects" :key="p.id" v-reveal="{ delay: (i % 4) * 80 }"><ProjectCard :project="p" /></div>
+            </div>
+            <Link href="/projects" class="mt-8 inline-flex items-center gap-1 font-semibold text-brand-dark hover:underline"
+                >All projects <ArrowRight class="h-4 w-4" aria-hidden="true"
+            /></Link>
+        </div>
+    </section>
 
-@media (min-width: 992px) {
-  .outer-dashed-circle {
-    width: 390px;
-    height: 390px;
-  }
-}
+    <!-- How we work -->
+    <section class="section">
+        <div class="container-x">
+            <SectionHeading eyebrow="How we work" title="A simple process, in four steps" center />
+            <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <li v-for="(s, i) in steps" :key="s.title" v-reveal="{ delay: i * 80 }" class="rounded-xl border border-line bg-white p-6">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-brand-dark text-white"
+                            ><component :is="s.icon" class="h-5 w-5" aria-hidden="true"
+                        /></span>
+                        <span class="font-heading text-3xl font-bold text-line">{{ i + 1 }}</span>
+                    </div>
+                    <h3 class="mt-4 text-lg">{{ s.title }}</h3>
+                    <p class="mt-2 text-[15px]">{{ s.text }}</p>
+                </li>
+            </ol>
+        </div>
+    </section>
 
-.profile-avatar-container {
-  width: 280px;
-  height: 280px;
-  max-width: 100%;
-  border: 2px solid var(--border-color);
-  border-radius: 50%;
-  overflow: hidden;
-  transition: transform 0.3s ease, border-color 0.3s ease;
-}
-.profile-avatar-container:hover {
-  transform: scale(1.03);
-  border-color: var(--heading-color);
-}
-@media (min-width: 992px) {
-  .profile-avatar-container {
-    width: 360px;
-    height: 360px;
-  }
-}
-</style>
+    <!-- Why us -->
+    <section class="section bg-surface-alt">
+        <div class="container-x">
+            <SectionHeading eyebrow="Why AI Brain Technologies" title="Built on focus, not buzzwords" />
+            <div class="grid gap-5 md:grid-cols-3">
+                <Card v-for="w in why" :key="w.title" v-reveal>
+                    <component :is="w.icon" class="h-7 w-7 text-brand-dark" aria-hidden="true" />
+                    <h3 class="mt-4 text-lg">{{ w.title }}</h3>
+                    <p class="mt-2 text-[15px]">{{ w.text }}</p>
+                </Card>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials (only when published ones exist) -->
+    <section v-if="testimonials.length" class="section">
+        <div class="container-x">
+            <SectionHeading eyebrow="Kind words" title="What clients say" />
+            <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                <Card v-for="t in testimonials" :key="t.id" as="figure" :hover="false">
+                    <blockquote class="text-[15px]">“{{ t.quote }}”</blockquote>
+                    <figcaption class="mt-4 text-sm font-semibold text-navy">
+                        {{ t.name }}<span v-if="t.company" class="font-normal text-ink">, {{ t.company }}</span>
+                    </figcaption>
+                </Card>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder note -->
+    <section class="section">
+        <div v-reveal class="container-x grid items-center gap-8 md:grid-cols-[220px_1fr] md:gap-12">
+            <img
+                src="/images/ayaz-480.webp"
+                srcset="/images/ayaz-480.webp 480w, /images/ayaz-800.webp 800w"
+                sizes="220px"
+                alt="Muhammad Ayaz, Founder and CEO of AI Brain Technologies"
+                width="1086"
+                height="1448"
+                loading="lazy"
+                class="mx-auto aspect-[4/5] w-48 rounded-2xl border border-line object-cover md:w-full"
+                style="object-position: 50% 18%"
+            />
+            <div>
+                <p class="text-sm font-semibold tracking-wider text-brand-dark uppercase">A note from the founder</p>
+                <p class="mt-3 text-xl leading-relaxed font-medium text-navy">
+                    “I build every project the way I would want my own business system built: simple, fast and easy to maintain. When you work with us, you talk
+                    to me directly.”
+                </p>
+                <p class="mt-4 font-semibold text-navy">Muhammad Ayaz <span class="font-normal text-ink">· Founder &amp; CEO</span></p>
+                <Link href="/about" class="mt-4 inline-flex items-center gap-1 font-semibold text-brand-dark hover:underline"
+                    >Read more about the founder <ArrowRight class="h-4 w-4" aria-hidden="true"
+                /></Link>
+            </div>
+        </div>
+    </section>
+
+    <CtaBand />
+</template>
