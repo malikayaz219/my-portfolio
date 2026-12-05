@@ -9,8 +9,8 @@ class AdminUserSeeder extends Seeder
 {
     public function run(): void
     {
-        $email = config('portfolio.admin_email');
-        $password = config('portfolio.admin_password');
+        $email = config('portfolio.admin_email') ?: 'aibraintechnologies@gmail.com';
+        $password = config('portfolio.admin_password') ?: 'password'; // default for local; set ADMIN_PASSWORD in production
 
         if (! $email || ! $password) {
             $this->command?->warn('ADMIN_EMAIL / ADMIN_PASSWORD not set in .env: admin user skipped.');

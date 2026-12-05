@@ -39,7 +39,7 @@ class ContactMessagesTable
                 Action::make('exportCsv')->label('Export CSV')->icon('heroicon-o-arrow-down-tray')
                     ->action(fn () => static::export(ContactMessage::query()->latest()->get())),
             ])
-            ->recordActions([EditAction::make()->label('Open')])
+            ->recordActions([EditAction::make()->label('Open')->icon('heroicon-o-eye')->iconButton()->tooltip('Open')])
             ->toolbarActions([
                 BulkActionGroup::make([
                     BulkAction::make('markRead')->label('Mark as read')
