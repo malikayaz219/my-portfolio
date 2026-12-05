@@ -1,6 +1,6 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
-import { ArrowRight, Code2, Compass, Handshake, MessagesSquare, PenTool, Rocket, ShieldCheck, Sparkles } from 'lucide-vue-next';
+import { ArrowRight, Code2, Compass, Handshake, MessagesSquare, PenTool, Quote, Rocket, ShieldCheck, Sparkles } from 'lucide-vue-next';
 import Button from '@/Components/Button.vue';
 import Card from '@/Components/Card.vue';
 import SectionHeading from '@/Components/SectionHeading.vue';
@@ -10,7 +10,7 @@ import ProjectCard from '@/Components/ProjectCard.vue';
 
 defineProps({ services: Array, projects: Array, testimonials: Array });
 
-const tech = ['Laravel', 'Vue', 'React', 'Next.js', 'Inertia', 'Tailwind', 'Bootstrap', 'MySQL'];
+const tech = ['Laravel', 'Vue', 'React', 'Next.js', 'Inertia', 'Tailwind', 'Bootstrap', 'MySQL', 'Docker'];
 const steps = [
     { icon: Compass, title: 'Discover', text: 'We learn how your business works and agree on scope, timeline and cost.' },
     { icon: PenTool, title: 'Design', text: 'Clear screens and flows you can review before any code is written.' },
@@ -42,30 +42,29 @@ const why = [
                 </div>
             </div>
 
-            <!-- Illustration: code + dashboard card (pure CSS) -->
-            <div class="relative mx-auto w-full max-w-lg" aria-hidden="true">
-                <div class="rounded-2xl border border-line bg-white p-5 shadow-sm">
-                    <div class="flex items-center gap-1.5">
-                        <span class="h-3 w-3 rounded-full bg-red-300"></span><span class="h-3 w-3 rounded-full bg-amber-300"></span
-                        ><span class="h-3 w-3 rounded-full bg-emerald-300"></span><span class="ml-3 h-3 w-32 rounded bg-surface-alt"></span>
+            <!-- Visual: real project screenshots in browser frames (sample data) -->
+            <div v-if="projects.length" class="relative mx-auto w-full max-w-xl pb-10 lg:pb-14">
+                <div class="absolute -inset-6 -z-10 rounded-[40px] bg-gradient-to-tr from-sky/25 via-transparent to-brand/20 blur-2xl" aria-hidden="true"></div>
+                <div class="overflow-hidden rounded-xl border border-line bg-white shadow-2xl shadow-navy/15">
+                    <div class="flex items-center gap-1.5 border-b border-line bg-surface-alt px-3 py-2.5">
+                        <span class="h-2.5 w-2.5 rounded-full bg-red-300"></span><span class="h-2.5 w-2.5 rounded-full bg-amber-300"></span
+                        ><span class="h-2.5 w-2.5 rounded-full bg-emerald-300"></span>
+                        <span class="ml-3 truncate rounded bg-white px-3 py-0.5 text-xs text-slate-500">{{ projects[0].title }}</span>
                     </div>
-                    <div class="mt-5 grid grid-cols-3 gap-3">
-                        <div v-for="(n, i) in ['128', '342', '96%']" :key="n" class="rounded-lg border border-line p-3">
-                            <div class="h-2 w-10 rounded bg-surface-alt"></div>
-                            <div class="mt-2 font-heading text-xl font-bold text-navy">{{ n }}</div>
-                            <div class="mt-1 h-1.5 rounded bg-sky/30">
-                                <div class="h-full rounded bg-brand" :style="{ width: [70, 55, 90][i] + '%' }"></div>
-                            </div>
-                        </div>
+                    <img v-if="projects[0].image" :src="projects[0].image.url" :alt="projects[0].image.alt" width="1280" height="800" class="block w-full" />
+                </div>
+                <div
+                    v-if="projects[1]?.image"
+                    class="absolute -right-3 bottom-0 w-[58%] overflow-hidden rounded-xl border border-line bg-white shadow-2xl shadow-navy/25 sm:-right-6"
+                >
+                    <div class="flex items-center gap-1 border-b border-line bg-surface-alt px-2.5 py-1.5">
+                        <span class="h-2 w-2 rounded-full bg-red-300"></span><span class="h-2 w-2 rounded-full bg-amber-300"></span
+                        ><span class="h-2 w-2 rounded-full bg-emerald-300"></span>
                     </div>
-                    <div class="mt-4 flex h-28 items-end gap-2 rounded-lg bg-surface-alt p-3">
-                        <div
-                            v-for="h in [40, 62, 48, 80, 58, 92, 70, 100]"
-                            :key="h"
-                            class="flex-1 rounded-t bg-brand"
-                            :style="{ height: h + '%', opacity: 0.45 + h / 200 }"
-                        ></div>
-                    </div>
+                    <img :src="projects[1].image.url" :alt="projects[1].image.alt" width="1280" height="800" loading="lazy" class="block w-full" />
+                </div>
+                <div class="absolute -left-3 bottom-4 hidden items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-navy shadow-lg sm:flex">
+                    <Rocket class="h-4 w-4 text-brand" aria-hidden="true" />Built with Laravel
                 </div>
             </div>
         </div>
@@ -166,28 +165,38 @@ const why = [
 
     <!-- Founder note -->
     <section class="section">
-        <div v-reveal class="container-x grid items-center gap-8 md:grid-cols-[220px_1fr] md:gap-12">
-            <img
-                src="/images/ayaz-480.webp"
-                srcset="/images/ayaz-480.webp 480w, /images/ayaz-800.webp 800w"
-                sizes="220px"
-                alt="Muhammad Ayaz, Founder and CEO of AI Brain Technologies"
-                width="1086"
-                height="1448"
-                loading="lazy"
-                class="mx-auto aspect-[4/5] w-48 rounded-2xl border border-line object-cover md:w-full"
-                style="object-position: 50% 18%"
-            />
-            <div>
-                <p class="text-sm font-semibold tracking-wider text-brand-dark uppercase">A note from the founder</p>
-                <p class="mt-3 text-xl leading-relaxed font-medium text-navy">
-                    “I build every project the way I would want my own business system built: simple, fast and easy to maintain. When you work with us, you talk
-                    to me directly.”
-                </p>
-                <p class="mt-4 font-semibold text-navy">Muhammad Ayaz <span class="font-normal text-ink">· Founder &amp; CEO</span></p>
-                <Link href="/about" class="mt-4 inline-flex items-center gap-1 font-semibold text-brand-dark hover:underline"
-                    >Read more about the founder <ArrowRight class="h-4 w-4" aria-hidden="true"
-                /></Link>
+        <div class="container-x">
+            <div
+                v-reveal
+                class="relative grid items-center gap-8 overflow-hidden rounded-3xl bg-gradient-to-br from-navy to-brand-deep p-8 text-white shadow-xl shadow-navy/20 md:grid-cols-[240px_1fr] md:gap-12 md:p-12"
+            >
+                <div class="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-sky/20 blur-3xl" aria-hidden="true"></div>
+                <Quote class="absolute top-8 right-10 h-24 w-24 text-white/10" aria-hidden="true" />
+                <div class="relative mx-auto w-48 md:w-full">
+                    <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border-2 border-sky/60" aria-hidden="true"></div>
+                    <img
+                        src="/images/ayaz-480.webp"
+                        srcset="/images/ayaz-480.webp 480w, /images/ayaz-800.webp 800w"
+                        sizes="240px"
+                        alt="Muhammad Ayaz, Founder and CEO of AI Brain Technologies"
+                        width="1086"
+                        height="1448"
+                        loading="lazy"
+                        class="relative aspect-[4/5] w-full rounded-2xl object-cover"
+                        style="object-position: 50% 18%"
+                    />
+                </div>
+                <div class="relative">
+                    <p class="text-sm font-semibold tracking-wider text-sky uppercase">A note from the founder</p>
+                    <p class="mt-4 font-heading text-2xl leading-snug font-semibold text-white md:text-[28px]">
+                        “I build every project the way I would want my own business system built: simple, fast and easy to maintain. When you work with us, you
+                        talk to me directly.”
+                    </p>
+                    <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                        <p class="font-semibold">Muhammad Ayaz <span class="font-normal text-white/70">· Founder &amp; CEO</span></p>
+                        <Button href="/about" variant="outline-light">Read more about the founder <ArrowRight class="h-4 w-4" aria-hidden="true" /></Button>
+                    </div>
+                </div>
             </div>
         </div>
     </section>

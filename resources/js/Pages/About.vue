@@ -25,6 +25,7 @@ const skills = [
     'RESTful APIs',
     'WebSockets (Reverb)',
     'CSS3 & Bootstrap 5',
+    'Docker & containerized deployment',
     'Git',
 ];
 </script>
@@ -71,7 +72,7 @@ const skills = [
                 <p class="text-sm font-semibold tracking-wider text-brand-dark uppercase">Meet the founder</p>
                 <h2 class="mt-2 text-3xl sm:text-4xl">Muhammad Ayaz</h2>
                 <p class="mt-1 font-medium text-navy">Founder &amp; CEO, AI Brain Technologies</p>
-                <p class="mt-2 inline-flex items-center gap-1.5 text-sm"><MapPin class="h-4 w-4" aria-hidden="true" />Rahim Yar Khan, Pakistan</p>
+                <p class="mt-2 inline-flex items-center gap-1.5 text-sm"><MapPin class="h-4 w-4" aria-hidden="true" />Ahmadpur East, Bahawalpur, Punjab, Pakistan</p>
                 <p class="mt-5 text-lg">
                     Results-driven Full Stack Web Developer specializing in Laravel and Vue.js. Writes clean, modular code, uses the Service-Repository design
                     pattern and optimizes database queries to support high-performance business systems.

@@ -33,7 +33,7 @@ class ServiceSeeder extends Seeder
                 ['Safe version upgrades', 'Bug fixing and refactoring', 'Performance and query tuning'], ['Laravel', 'PHP 8.3']],
             ['Hosting, Deployment & Support', 'hosting-deployment-support', 'server', 'Server setup, SSL, backups and monthly support plans.',
                 'We deploy your application, secure it with SSL, set up backups and stay available for monthly support.',
-                ['Server setup and deployment', 'SSL, backups and monitoring', 'Monthly support plans'], ['VPS / shared hosting', 'Git']],
+                ['Dockerized server setup and deployment', 'SSL, backups and monitoring', 'Monthly support plans'], ['Docker', 'VPS / shared hosting', 'Git']],
         ];
 
         foreach ($services as $i => [$title, $slug, $icon, $summary, $description, $bullets, $stack]) {
