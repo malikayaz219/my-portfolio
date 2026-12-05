@@ -20,7 +20,7 @@ class PageController extends Controller
             'services' => Service::published()->get(['id', 'title', 'slug', 'icon', 'summary']),
             'projects' => $this->projectCards(Project::published()->where('is_featured', true)->with('images')->get()),
             'testimonials' => Testimonial::where('is_published', true)->get(['id', 'name', 'company', 'quote']),
-            'seo' => Site::seo('home', 'Laravel Web Apps, CRMs & Portals', 'AI Brain Technologies builds fast, secure web applications, CRMs and portals with Laravel and modern frontends like Vue, React and Next.js.', '/'),
+            'seo' => Site::seo('home', config('portfolio.name'), 'AI Brain Technologies builds fast, secure web applications, CRMs and portals with Laravel and modern frontends like Vue, React and Next.js.', '/'),
         ]);
     }
 
@@ -64,6 +64,8 @@ class PageController extends Controller
             ['when' => '2020 to 2024', 'title' => 'BS Computer Science', 'where' => 'KFUEIT', 'detail' => 'Software Engineering, Database Management Systems, OOP, Data Structures & Algorithms, Web Development.'],
             ['when' => 'Jul 2024 to Dec 2024', 'title' => 'Full Stack Developer Intern', 'where' => '7 Kings Code', 'detail' => '6 months building backend logic in Laravel and Drupal, with clean interfaces in Vue.js, HTML5, CSS3 and Bootstrap.'],
         ];
+
+        $items[] = ['when' => '2026 to present', 'title' => 'Laravel Developer', 'where' => 'The Millionaire Soft', 'detail' => '1 year building web applications with Laravel and Vue.js.'];
 
         if (Setting::flag('show_current_job', false)) {
             $items[] = ['when' => 'Mar 2026 to present', 'title' => 'Junior Laravel Developer', 'where' => 'Sunrise Tech Solutions', 'detail' => 'Database design, custom queries, RESTful APIs and responsive Vue.js dashboards.'];
